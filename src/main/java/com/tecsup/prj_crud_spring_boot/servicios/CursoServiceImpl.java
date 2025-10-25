@@ -1,7 +1,7 @@
 package com.tecsup.prj_crud_spring_boot.servicios;
 
 import com.tecsup.prj_crud_spring_boot.modelo.daos.CursoRepository;
-import com.tecsup.prj_crud_spring_boot.modelo.entidades.Curso;
+import com.tecsup.prj_crud_spring_boot.modelo.documents.Curso;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -22,13 +22,13 @@ public class CursoServiceImpl implements CursoService {
     
     @Override
     @Transactional(readOnly = false)
-    public void eliminar(Integer id) {
+    public void eliminar(String id) {
         dao.deleteById(id);
     }
     
     @Override
     @Transactional(readOnly = true)
-    public Curso buscar(Integer id) {
+    public Curso buscar(String id) {
         return dao.findById(id).orElse(null);
     }
     
@@ -38,3 +38,4 @@ public class CursoServiceImpl implements CursoService {
         return (List<Curso>) dao.findAll();
     }
 }
+

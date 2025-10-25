@@ -1,158 +1,158 @@
-# Laboratorio CRUD Spring Boot
+# 🎓 CRUD Cursos Spring Boot + MongoDB
 
-## Descripción
-Este proyecto implementa un sistema CRUD (Create, Read, Update, Delete) para la gestión de cursos y alumnos utilizando Spring Boot, MySQL y Thymeleaf.
+## 📋 Descripción
+Aplicación web desarrollada con **Spring Boot 3.5.6** y **MongoDB** para la gestión de cursos académicos. Implementa operaciones CRUD completas con una interfaz web moderna usando Bootstrap 5.
 
-## Requisitos Previos
-- Java 21 o superior
-- Maven 3.6+
-- WAMP Server (con MySQL)
-- IDE (IntelliJ IDEA, Eclipse, VS Code)
+## 🚀 Características
+- ✅ **CRUD Completo**: Crear, Leer, Actualizar y Eliminar cursos
+- 🗄️ **Base de Datos**: MongoDB con Spring Data
+- 🎨 **Interfaz Moderna**: Bootstrap 5.3.3 responsive
+- 🔧 **Arquitectura MVC**: Modelo-Vista-Controlador
+- 📱 **Responsive**: Diseño adaptable a dispositivos móviles
 
-## Configuración de la Base de Datos
+## 🛠️ Tecnologías
+- **Backend**: Spring Boot 3.5.6, Spring Data MongoDB
+- **Frontend**: Thymeleaf, Bootstrap 5.3.3
+- **Base de Datos**: MongoDB
+- **Java**: JDK 21
+- **Build Tool**: Maven
 
-### 1. Configurar WAMP Server
-1. Inicia WAMP Server
-2. Asegúrate de que MySQL esté ejecutándose
-3. Accede a phpMyAdmin (http://localhost/phpmyadmin)
-4. Crea una nueva base de datos llamada `escuela`
-
-### 2. Configuración de la Aplicación
-El archivo `application.properties` ya está configurado para conectarse a:
-- **URL**: `jdbc:mysql://localhost:3306/escuela?createDatabaseIfNotExist=true`
-- **Usuario**: `root`
-- **Contraseña**: (vacía)
-- **Puerto**: `8080`
-
-## Estructura del Proyecto
-
+## 📦 Estructura del Proyecto
 ```
 src/
 ├── main/
-│   ├── java/
-│   │   └── com/tecsup/prj_crud_spring_boot/
-│   │       ├── PrjCrudSpringBootApplication.java
-│   │       ├── controladores/
-│   │       │   ├── CursoController.java
-│   │       │   └── AlumnoController.java
-│   │       ├── modelo/
-│   │       │   ├── daos/
-│   │       │   │   ├── CursoRepository.java
-│   │       │   │   └── AlumnoRepository.java
-│   │       │   └── entidades/
-│   │       │       ├── Curso.java
-│   │       │       └── Alumno.java
-│   │       └── servicios/
-│   │           ├── CursoService.java
-│   │           ├── CursoServiceImpl.java
-│   │           ├── AlumnoService.java
-│   │           └── AlumnoServiceImpl.java
+│   ├── java/com/tecsup/prj_crud_spring_boot/
+│   │   ├── modelo/
+│   │   │   ├── documents/Curso.java
+│   │   │   └── daos/CursoRepository.java
+│   │   ├── servicios/
+│   │   │   ├── CursoService.java
+│   │   │   └── CursoServiceImpl.java
+│   │   ├── controladores/
+│   │   │   └── CursoController.java
+│   │   └── PrjCrudSpringBootApplication.java
 │   └── resources/
 │       ├── application.properties
-│       ├── import.sql
 │       └── templates/
 │           ├── index.html
 │           ├── listView.html
-│           ├── formView.html
-│           └── alumno/
-│               ├── listView.html
-│               └── formView.html
+│           └── formView.html
 ```
 
-## Funcionalidades Implementadas
+## ⚙️ Configuración
 
-### Módulo de Cursos
-- **ID**: Clave primaria auto-incremental
-- **Nombre**: Campo obligatorio (máximo 30 caracteres)
-- **Créditos**: Campo numérico
+### 1. Prerrequisitos
+- Java 21+
+- MongoDB 8.0+
+- Maven 3.6+
 
-### Módulo de Alumnos
-- **ID**: Clave primaria auto-incremental
-- **Nombres**: Campo obligatorio (máximo 50 caracteres)
-- **Apellidos**: Campo obligatorio (máximo 50 caracteres)
-- **Código**: Campo obligatorio único (8 caracteres)
-- **Email**: Campo opcional con validación de email
-- **Teléfono**: Campo opcional
-- **Estado**: Campo opcional (Activo, Inactivo, Suspendido, Egresado)
-
-### Operaciones CRUD Disponibles
-1. **Crear**: Formularios para agregar nuevos registros
-2. **Leer**: Listas con todos los registros disponibles
-3. **Actualizar**: Editar información de registros existentes
-4. **Eliminar**: Eliminar registros con confirmación
-
-### Páginas Web
-- **Inicio** (`/`): Página principal con navegación
-- **Lista de Cursos** (`/listar`): Tabla con todos los cursos
-- **Formulario de Curso** (`/crear`): Para crear/editar cursos
-- **Lista de Alumnos** (`/alumnos`): Tabla con todos los alumnos
-- **Formulario de Alumno** (`/alumnos/crear`): Para crear/editar alumnos
-
-## Cómo Ejecutar
-
-### 1. Preparar la Base de Datos
+### 2. Configuración de MongoDB
 ```bash
-# Asegúrate de que WAMP Server esté ejecutándose
-# La aplicación creará automáticamente la base de datos 'escuela'
+# Iniciar MongoDB
+mongod --dbpath "C:\data\db"
 ```
 
-### 2. Compilar y Ejecutar
+### 3. Configuración de la Aplicación
+```properties
+# application.properties
+spring.data.mongodb.uri=mongodb://localhost:27017/escuela
+server.port=8087
+```
+
+## 🚀 Ejecución
+
+### 1. Clonar el repositorio
 ```bash
-# En la raíz del proyecto
-.\mvnw.cmd spring-boot:run
+git clone https://github.com/perez-gerardo/crud-cursos-spring-mongodb.git
+cd crud-cursos-spring-mongodb
 ```
 
-### 3. Acceder a la Aplicación
-- Abre tu navegador
-- Ve a: `http://localhost:8080`
-- La aplicación creará automáticamente las tablas e insertará datos iniciales
+### 2. Ejecutar la aplicación
+```bash
+# Con Maven Wrapper
+./mvnw spring-boot:run
 
-## Datos Iniciales
+# O con Maven
+mvn spring-boot:run
+```
 
-### Cursos
-- Programmer (5 créditos)
-- Developer (5 créditos)
-- Expert (5 créditos)
+### 3. Acceder a la aplicación
+- **URL**: http://localhost:8087
+- **Puerto**: 8087
 
-### Alumnos
-- Juan Carlos Pérez García (20240001) - Activo
-- María Elena Rodríguez López (20240002) - Activo
-- Carlos Alberto González Silva (20240003) - Inactivo
-- Ana Patricia Martínez Torres (20240004) - Activo
-- Luis Fernando Hernández Cruz (20240005) - Suspendido
+## 📱 Funcionalidades
 
-## Tecnologías Utilizadas
-- **Spring Boot 3.5.6**
-- **Spring Data JPA**
-- **Spring MVC**
-- **Thymeleaf**
-- **MySQL**
-- **Bootstrap 5.3.3**
-- **Maven**
+### 🏠 Página Principal
+- Dashboard con navegación
+- Acceso rápido a gestión de cursos
+- Diseño responsive
 
-## Endpoints Disponibles
+### 📚 Gestión de Cursos
+- **Listar**: Ver todos los cursos registrados
+- **Crear**: Agregar nuevos cursos
+- **Editar**: Modificar información de cursos existentes
+- **Eliminar**: Remover cursos del sistema
 
-### Cursos
-- `GET /` - Página de inicio
-- `GET /listar` - Lista de cursos
-- `GET /crear` - Formulario para crear curso
-- `GET /crear/{id}` - Formulario para editar curso
-- `POST /crear` - Guardar/actualizar curso
-- `GET /eliminar/{id}` - Eliminar curso
+### 🎨 Interfaz de Usuario
+- Tabla responsive con Bootstrap
+- Formularios con validación
+- Mensajes de confirmación
+- Navegación intuitiva
 
-### Alumnos
-- `GET /alumnos` - Lista de alumnos
-- `GET /alumnos/crear` - Formulario para crear alumno
-- `GET /alumnos/crear/{id}` - Formulario para editar alumno
-- `POST /alumnos/crear` - Guardar/actualizar alumno
-- `GET /alumnos/eliminar/{id}` - Eliminar alumno
+## 🗄️ Modelo de Datos
 
-## Características Destacadas
-- **Interfaz Responsiva**: Diseño Bootstrap adaptativo
-- **Navegación Intuitiva**: Menús desplegables organizados
-- **Validaciones**: Campos obligatorios y formatos específicos
-- **Mensajes de Retroalimentación**: Confirmaciones de éxito y error
-- **Estados Visuales**: Badges de colores para estados de alumnos
-- **Confirmaciones**: Diálogos de confirmación para eliminaciones
+### Curso
+```java
+@Document(collection = "cursos")
+public class Curso {
+    @Id
+    private String id;
+    private String nombre;
+    private int creditos;
+}
+```
 
-¡Tu laboratorio está completo y listo para ejecutarse!
+## 🔧 Endpoints
+
+| Método | URL | Descripción |
+|--------|-----|-------------|
+| GET | `/` | Página principal |
+| GET | `/listar` | Listar cursos |
+| GET | `/crear` | Formulario crear curso |
+| GET | `/crear/{id}` | Formulario editar curso |
+| POST | `/crear` | Guardar curso |
+| GET | `/eliminar/{id}` | Eliminar curso |
+
+## 📊 Base de Datos
+
+### MongoDB Collections
+- **cursos**: Almacena la información de los cursos
+
+### Ejemplo de Documento
+```json
+{
+  "_id": "ObjectId",
+  "nombre": "Desarrollo Web",
+  "creditos": 4
+}
+```
+
+## 🎯 Laboratorio 9 - Desarrollo de Aplicaciones Web
+
+Este proyecto fue desarrollado como parte del **Laboratorio 9** de la materia "Desarrollo de Aplicaciones Web" con Spring Boot y MongoDB.
+
+### 📝 Conclusiones del Laboratorio
+1. **MongoDB vs MySQL**: MongoDB usa documentos JSON en lugar de tablas relacionales
+2. **Configuración Diferente**: Requiere dependencias y configuración específica para NoSQL
+3. **Arquitectura Consistente**: La estructura MVC se mantiene igual
+4. **Gestión Manual**: MongoDB necesita iniciarse manualmente
+5. **Integración Exitosa**: Spring Data MongoDB simplifica las operaciones CRUD
+
+## 👨‍💻 Autor
+**Agustín** - Estudiante de Desarrollo de Aplicaciones Web
+
+## 📄 Licencia
+Este proyecto es parte de un laboratorio académico.
+
+---
+*Desarrollado con ❤️ usando Spring Boot y MongoDB*

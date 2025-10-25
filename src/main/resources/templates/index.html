@@ -1,98 +1,82 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
-    <title th:text="${titulo}">Title</title>
+    <meta charset="UTF-8">
+    <title th:text="${titulo}">Inicio</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            padding-top: 70px; /* Ajuste para la barra de navegación fija */
+        }
+    </style>
 </head>
 <body>
-    <header>
-        <nav class="navbar navbar-expand-lg fixed-top" style="background-color: #1e7e34;">
-            <div class="container">
-                <a class="navbar-brand fs-3" style="color: white;" th:href="@{/}">Spring Boot</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarScroll" aria-controls="navbarScroll" aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse" id="navbarScroll">
-                    <ul class="navbar-nav mx-auto my-2 my-lg-0 navbar-nav-scroll" style="--bs-scroll-height: 100px;">
-                        <li class="nav-item">
-                            <a class="nav-link" style="color: white;" th:href="@{/}">Inicio</a>
-                        </li>
-                        <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" style="color: white;" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                Gestión Cursos
-                            </a>
-                            <ul class="dropdown-menu">
-                                <li><a class="dropdown-item" th:href="@{/listar}">Cursos</a></li>
-                                <li><a class="dropdown-item" href="#">Crédito</a></li>
-                            </ul>
-                        </li>
-                        <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" style="color: white;" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                Gestión Docente
-                            </a>
-                            <ul class="dropdown-menu">
-                                <li><a class="dropdown-item" th:href="@{/docente}">Docentes</a></li>
-                                <li><a class="dropdown-item" href="#">Especialidad</a></li>
-                            </ul>
-                        </li>
-                        <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" style="color: white;" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                Gestión Alumnos
-                            </a>
-                            <ul class="dropdown-menu">
-                                <li><a class="dropdown-item" th:href="@{/alumnos}">Alumnos</a></li>
-                                <li><a class="dropdown-item" href="#">Matrícula</a></li>
-                            </ul>
-                        </li>
-                    </ul>
-                    <form class="d-flex" role="search">
-                        <input class="form-control me-2" type="search" placeholder="Buscar" aria-label="Search">
-                        <button class="btn btn-outline-light" type="submit">Búsqueda</button>
-                    </form>
+<header>
+    <nav class="navbar navbar-expand-lg fixed-top" style="background-color: #1e7e34;">
+        <div class="container">
+            <a class="navbar-brand fs-3" style="color: white;" th:href="@{/}">Spring Boot MongoDB</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarScroll" aria-controls="navbarScroll" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarScroll">
+                <ul class="navbar-nav me-auto my-2 my-lg-0 navbar-nav-scroll" style="--bs-scroll-height: 100px;">
+                    <li class="nav-item">
+                        <a class="nav-link link-light" aria-current="page" th:href="@{/}">Inicio</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link link-light dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Gestión Cursos
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" th:href="@{/listar}">Cursos</a></li>
+                            <li><a class="dropdown-item" href="#">Créditos</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link link-light dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Gestión Alumnos
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#">Alumnos</a></li>
+                            <li><a class="dropdown-item" href="#">Matrícula</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<div class="container mt-5">
+    <h1 class="text-center" th:text="${titulo}"></h1>
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <div class="card text-center">
+                <div class="card-header bg-primary text-white">
+                    Gestión de Cursos
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title">Administra tus cursos</h5>
+                    <p class="card-text">Crea, edita y elimina cursos de la base de datos MongoDB.</p>
+                    <a th:href="@{/listar}" class="btn btn-success">Ir a Cursos</a>
                 </div>
             </div>
-        </nav>
-    </header>
-
-    <div class="container" style="margin-top: 100px;">
-        <div class="row">
-            <div class="col-md-12 text-center">
-                <h1 class="display-4 mb-4" th:text="${titulo}">Sistema de Gestión de Cursos</h1>
-                <p class="lead">Bienvenido al sistema de gestión académica desarrollado con Spring Boot</p>
-                
-                <div class="row mt-5">
-                    <div class="col-md-4">
-                        <div class="card h-100">
-                            <div class="card-body text-center">
-                                <h5 class="card-title">Gestión de Cursos</h5>
-                                <p class="card-text">Administra los cursos disponibles en el sistema</p>
-                                <a th:href="@{/listar}" class="btn btn-primary">Ver Cursos</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="card h-100">
-                            <div class="card-body text-center">
-                                <h5 class="card-title">Crear Nuevo Curso</h5>
-                                <p class="card-text">Agrega nuevos cursos al sistema</p>
-                                <a th:href="@{/crear}" class="btn btn-success">Crear Curso</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="card h-100">
-                            <div class="card-body text-center">
-                                <h5 class="card-title">Gestión Alumnos</h5>
-                                <p class="card-text">Administra la información de los alumnos</p>
-                                <a th:href="@{/alumnos}" class="btn btn-info">Ver Alumnos</a>
-                            </div>
-                        </div>
-                    </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card text-center">
+                <div class="card-header bg-info text-white">
+                    Gestión de Alumnos
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title">Administra tus alumnos</h5>
+                    <p class="card-text">Crea, edita y elimina alumnos de la base de datos MongoDB.</p>
+                    <a href="#" class="btn btn-primary">Ir a Alumnos</a>
                 </div>
             </div>
         </div>
     </div>
+</div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

@@ -1,8 +1,7 @@
 package com.tecsup.prj_crud_spring_boot.modelo.daos;
 
-import com.tecsup.prj_crud_spring_boot.modelo.entidades.Curso;
-import org.springframework.data.repository.CrudRepository;
+import com.tecsup.prj_crud_spring_boot.modelo.documents.Curso;
+import org.springframework.data.mongodb.repository.MongoRepository;
 
-public interface CursoRepository extends CrudRepository<Curso, Integer> {
-    
+public interface CursoRepository extends MongoRepository<Curso, String> {
 }

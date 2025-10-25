@@ -1,6 +1,6 @@
 package com.tecsup.prj_crud_spring_boot.servicios;
 
-import com.tecsup.prj_crud_spring_boot.modelo.entidades.Curso;
+import com.tecsup.prj_crud_spring_boot.modelo.documents.Curso;
 
 import java.util.List;
 
@@ -10,8 +10,9 @@ public interface CursoService {
     
     public void grabar(Curso curso);
     
-    public Curso buscar(Integer id);
+    public Curso buscar(String id);
     
-    public void eliminar(Integer id);
+    public void eliminar(String id);
     
 }
+

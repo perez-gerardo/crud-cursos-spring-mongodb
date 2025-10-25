@@ -1,6 +1,6 @@
 package com.tecsup.prj_crud_spring_boot.controladores;
 
-import com.tecsup.prj_crud_spring_boot.modelo.entidades.Curso;
+import com.tecsup.prj_crud_spring_boot.modelo.documents.Curso;
 import com.tecsup.prj_crud_spring_boot.servicios.CursoService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -25,7 +25,7 @@ public class CursoController {
     
     @RequestMapping(value = "/listar", method = RequestMethod.GET)
     public String listar(Model model) {
-        model.addAttribute("titulo", "Listado de Cursos CJAVA");
+        model.addAttribute("titulo", "Listado de Cursos MongoDB");
         model.addAttribute("cursos", servicio.listar());
         return "listView";
     }
@@ -39,9 +39,9 @@ public class CursoController {
     }
     
     @RequestMapping(value = "/crear/{id}")
-    public String editar(@PathVariable(value = "id") Integer id, Map<String, Object> model) {
+    public String editar(@PathVariable(value = "id") String id, Map<String, Object> model) {
         Curso curso = null;
-        if (id > 0) {
+        if (id != null && !id.isEmpty()) {
             curso = servicio.buscar(id);
         } else {
             return "redirect:/listar";
@@ -52,7 +52,11 @@ public class CursoController {
     }
     
     @RequestMapping(value = "/crear", method = RequestMethod.POST)
-    public String grabar(Curso curso, Model model, SessionStatus status, RedirectAttributes flash) {
+    public String grabar(@Valid Curso curso, BindingResult result, Model model, SessionStatus status, RedirectAttributes flash) {
+        if (result.hasErrors()) {
+            model.addAttribute("titulo", "Formulario de Curso");
+            return "formView";
+        }
         servicio.grabar(curso);
         status.setComplete();
         flash.addFlashAttribute("success", "Curso guardado exitosamente!");
@@ -60,16 +64,17 @@ public class CursoController {
     }
     
     @RequestMapping(value = "/eliminar/{id}")
-    public String eliminar(@PathVariable(value = "id") Integer id) {
-        if (id > 0) {
+    public String eliminar(@PathVariable(value = "id") String id, RedirectAttributes flash) {
+        if (id != null && !id.isEmpty()) {
             servicio.eliminar(id);
+            flash.addFlashAttribute("success", "Curso eliminado exitosamente!");
         }
         return "redirect:/listar";
     }
     
     @RequestMapping(value = "/", method = RequestMethod.GET)
     public String inicio(Model model) {
-        model.addAttribute("titulo", "Inicio - Sistema de Gestión de Cursos");
+        model.addAttribute("titulo", "Inicio - Sistema de Gestión de Cursos MongoDB");
         return "index";
     }
 }
